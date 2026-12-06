@@ -1,0 +1,536 @@
+{
+  "data_acquisition": {
+    "raw_rows": 353455,
+    "report_days": 2330,
+    "days_below_40_rows": 2
+  },
+  "cleaning": {
+    "raw_rows": 353455,
+    "missing_price_rows": 51257,
+    "duplicate_rows_merged": 5,
+    "spikes_removed": 44,
+    "rows_dropped_short_series": 8052,
+    "clean_rows": 294036,
+    "n_series": 186,
+    "n_items": 42,
+    "n_days": 2266,
+    "first_date": "2017-01-02",
+    "last_date": "2026-12-04"
+  },
+  "split": {
+    "train_rows": 188166,
+    "fit_rows": 170227,
+    "val_rows": 17179,
+    "test_rows": 63809,
+    "test_start": "2025-01-01",
+    "val_start": "2024-07-01",
+    "horizon_days": 7,
+    "direction_threshold": 0.03,
+    "last_report_date": "2026-12-04",
+    "n_features": 38
+  },
+  "exp1_random_vs_time_split": {
+    "random 5-fold CV (WRONG)": 14.05,
+    "chronological: train < 2024-07, test 2024-H2": 8.35
+  },
+  "exp2_level_vs_return_target_MAPE_after_2022_break": {
+    "random walk (price stays)": 10.32,
+    "level target: predict next price directly": 11.91,
+    "return target: predict ln(p[t+7]/p[t])": 10.75
+  },
+  "exp4_feature_ablation_rmse": {
+    "all features": 0.16136,
+    "without own_momentum": 0.16101,
+    "without own_trend": 0.16567,
+    "without own_volatility": 0.1602,
+    "without cross_market": 0.16289,
+    "without market_wide": 0.16069,
+    "without weather": 0.16176,
+    "without fuel": 0.1614,
+    "without calendar": 0.16073,
+    "without identity": 0.16286,
+    "only own momentum + identity": 0.16987
+  },
+  "feature_selection": {
+    "dropped_groups": [
+      "own_volatility",
+      "market_wide",
+      "calendar"
+    ],
+    "kept_features": [
+      "ret1",
+      "ret2",
+      "ret3",
+      "ret7",
+      "ret14",
+      "ret28",
+      "ret56",
+      "ma28_gap",
+      "ma90_gap",
+      "year_gap",
+      "item_ret7_other_mkts",
+      "item_ret28_other_mkts",
+      "margin",
+      "margin_chg7",
+      "rain_7d",
+      "rain_30d",
+      "rain_90d_anom",
+      "temp_30d_anom",
+      "diesel_ret28",
+      "diesel_ret90",
+      "petrol_ret28",
+      "diesel_year_gap",
+      "days_since_fuel_rev",
+      "item_c",
+      "market_c",
+      "section_c"
+    ]
+  },
+  "exp5_horizon_sweep": {
+    "1": {
+      "naive RMSE": 0.0966,
+      "model RMSE": 0.0911,
+      "skill_%": 5.7628,
+      "direction macro-F1": 0.5671,
+      "majority macro-F1": 0.2459
+    },
+    "3": {
+      "naive RMSE": 0.139,
+      "model RMSE": 0.1279,
+      "skill_%": 8.0139,
+      "direction macro-F1": 0.5756,
+      "majority macro-F1": 0.2189
+    },
+    "7": {
+      "naive RMSE": 0.1751,
+      "model RMSE": 0.1607,
+      "skill_%": 8.24,
+      "direction macro-F1": 0.586,
+      "majority macro-F1": 0.202
+    },
+    "14": {
+      "naive RMSE": 0.2227,
+      "model RMSE": 0.2001,
+      "skill_%": 10.1098,
+      "direction macro-F1": 0.6122,
+      "majority macro-F1": 0.1924
+    },
+    "28": {
+      "naive RMSE": 0.2897,
+      "model RMSE": 0.2501,
+      "skill_%": 13.6751,
+      "direction macro-F1": 0.6496,
+      "majority macro-F1": 0.1575
+    }
+  },
+  "tuning": {
+    "best_params": {
+      "learning_rate": 0.02,
+      "max_iter": 400,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 200,
+      "l2_regularization": 5.0,
+      "max_features": 0.75
+    },
+    "cv_rmse_tuned": 0.1633276085028158,
+    "cv_rmse_default": 0.16328912912132365,
+    "n_configs": 14
+  },
+  "model_choice": {
+    "chosen": "HistGradientBoosting (tuned)",
+    "validation_table": {
+      "random walk (\u0177=0)": {
+        "RMSE": 0.17511,
+        "MAE": 0.10358,
+        "MAE_LKR": 39.46644,
+        "MAPE_%": 10.51732,
+        "skill_%": 0.0
+      },
+      "ridge regression": {
+        "RMSE": 0.16356,
+        "MAE": 0.1043,
+        "MAE_LKR": 39.96368,
+        "MAPE_%": 10.55157,
+        "skill_%": 6.59757
+      },
+      "HistGradientBoosting (default)": {
+        "RMSE": 0.16068,
+        "MAE": 0.10014,
+        "MAE_LKR": 37.9492,
+        "MAPE_%": 10.26225,
+        "skill_%": 8.24004
+      },
+      "Random Forest": {
+        "RMSE": 0.16152,
+        "MAE": 0.09982,
+        "MAE_LKR": 37.70532,
+        "MAPE_%": 10.28791,
+        "skill_%": 7.76121
+      },
+      "Extra Trees": {
+        "RMSE": 0.16382,
+        "MAE": 0.1006,
+        "MAE_LKR": 37.9644,
+        "MAPE_%": 10.34145,
+        "skill_%": 6.44697
+      },
+      "HistGradientBoosting (tuned)": {
+        "RMSE": 0.16101,
+        "MAE": 0.10005,
+        "MAE_LKR": 37.89987,
+        "MAPE_%": 10.27486,
+        "skill_%": 8.053
+      },
+      "Voting ensemble (HGB tuned + RF + ET)": {
+        "RMSE": 0.16169,
+        "MAE": 0.09988,
+        "MAE_LKR": 37.74554,
+        "MAPE_%": 10.2715,
+        "skill_%": 7.66441
+      }
+    }
+  },
+  "direction_config": {
+    "class_weight": "balanced",
+    "max_leaf_nodes": 31
+  },
+  "range_calibration": {
+    "val_coverage_raw": 0.7806042260899936,
+    "val_coverage_after_cqr": 0.800046568484778,
+    "cqr_offset": 0.0029533928510113066
+  },
+  "naive_sections": [
+    "other",
+    "rice"
+  ],
+  "validation_skill_by_section_%": {
+    "fish": {
+      "RMSE_skill_%": 12.74,
+      "MAE_skill_%": 10.19,
+      "skill_%": 10.19
+    },
+    "fruits": {
+      "RMSE_skill_%": 7.87,
+      "MAE_skill_%": 3.31,
+      "skill_%": 3.31
+    },
+    "other": {
+      "RMSE_skill_%": 5.22,
+      "MAE_skill_%": -3.41,
+      "skill_%": -3.41
+    },
+    "rice": {
+      "RMSE_skill_%": 5.32,
+      "MAE_skill_%": -10.5,
+      "skill_%": -10.5
+    },
+    "vegetables": {
+      "RMSE_skill_%": 7.43,
+      "MAE_skill_%": 3.74,
+      "skill_%": 3.74
+    }
+  },
+  "test_regression": {
+    "random walk (price stays the same)": {
+      "RMSE": 0.17289,
+      "MAE": 0.09961,
+      "MAE_LKR": 43.69909,
+      "MAPE_%": 10.15519,
+      "skill_%": 0.0
+    },
+    "ridge regression (baseline)": {
+      "RMSE": 0.16202,
+      "MAE": 0.1029,
+      "MAE_LKR": 44.74407,
+      "MAPE_%": 10.49548,
+      "skill_%": 6.28273
+    },
+    "HistGradientBoosting (tuned) (no safeguard)": {
+      "RMSE": 0.15913,
+      "MAE": 0.09763,
+      "MAE_LKR": 42.27467,
+      "MAPE_%": 9.9537,
+      "skill_%": 7.95906
+    },
+    "HistGradientBoosting (tuned) + no-change safeguard (final)": {
+      "RMSE": 0.16008,
+      "MAE": 0.09616,
+      "MAE_LKR": 41.61076,
+      "MAPE_%": 9.79309,
+      "skill_%": 7.40807
+    }
+  },
+  "external_drivers": {
+    "with weather + fuel (final)": {
+      "validation skill %": 8.13,
+      "test skill %": 7.96
+    },
+    "without weather + fuel": {
+      "validation skill %": 7.69,
+      "test skill %": 7.11
+    },
+    "weather only": {
+      "validation skill %": 7.56,
+      "test skill %": 7.95
+    },
+    "fuel only": {
+      "validation skill %": 8.1,
+      "test skill %": 6.74
+    }
+  },
+  "test_skill_bootstrap_ci_%": [
+    6.77,
+    8.09
+  ],
+  "test_by_section": {
+    "fish": {
+      "rows": 7991,
+      "naive MAPE %": 12.8555,
+      "model MAPE %": 11.6886,
+      "naive MAE LKR": 129.3007,
+      "model MAE LKR": 119.8263,
+      "RMSE skill %": 11.4529
+    },
+    "fruits": {
+      "rows": 7402,
+      "naive MAPE %": 9.5488,
+      "model MAPE %": 9.7109,
+      "naive MAE LKR": 18.1165,
+      "model MAE LKR": 18.613,
+      "RMSE skill %": 7.9047
+    },
+    "other": {
+      "rows": 20235,
+      "naive MAPE %": 5.4174,
+      "model MAPE %": 5.4174,
+      "naive MAE LKR": 17.868,
+      "model MAE LKR": 17.868,
+      "RMSE skill %": 0.0
+    },
+    "rice": {
+      "rows": 9724,
+      "naive MAPE %": 0.6361,
+      "model MAPE %": 0.6361,
+      "naive MAE LKR": 1.3585,
+      "model MAE LKR": 1.3585,
+      "RMSE skill %": 0.0
+    },
+    "vegetables": {
+      "rows": 18457,
+      "naive MAPE %": 19.4385,
+      "model MAPE %": 18.6269,
+      "naive MAE LKR": 67.5238,
+      "model MAE LKR": 64.2069,
+      "RMSE skill %": 7.687
+    }
+  },
+  "test_direction": {
+    "majority class": {
+      "accuracy": 0.4617,
+      "macro_F1": 0.2106
+    },
+    "logistic regression": {
+      "accuracy": 0.518,
+      "macro_F1": 0.504
+    },
+    "single decision tree": {
+      "accuracy": 0.5653,
+      "macro_F1": 0.5487
+    },
+    "gradient-boosted classifier (final)": {
+      "accuracy": 0.6221,
+      "macro_F1": 0.6021
+    }
+  },
+  "test_range": {
+    "coverage": 0.8071118494256296,
+    "mean_width_pct_of_price": 30.170970433118615,
+    "by_section": {
+      "fish": {
+        "inside": 78.91,
+        "width": 34.63
+      },
+      "fruits": {
+        "inside": 81.06,
+        "width": 31.64
+      },
+      "other": {
+        "inside": 82.01,
+        "width": 18.52
+      },
+      "rice": {
+        "inside": 88.37,
+        "width": 4.24
+      },
+      "vegetables": {
+        "inside": 75.9,
+        "width": 54.09
+      }
+    }
+  },
+  "permutation_importance_top10": {
+    "year_gap": 0.010387,
+    "item_ret28_other_mkts": 0.003239,
+    "section_c": 0.002882,
+    "item_ret7_other_mkts": 0.002705,
+    "ret1": 0.001956,
+    "ret7": 0.001286,
+    "item_c": 0.001112,
+    "temp_30d_anom": 0.000773,
+    "rain_7d": 0.000706,
+    "ma28_gap": 0.000702
+  },
+  "importance_by_group": {
+    "fuel": 0.000258,
+    "weather": 0.002628,
+    "identity": 0.004004,
+    "own_momentum": 0.004684,
+    "cross_market": 0.006216,
+    "own_trend": 0.011424
+  },
+  "error_analysis": {
+    "weakest": {
+      "apple (imp)|RT_Pettah": -13.87,
+      "apple (imp)|RT_Narahenpita": -6.33,
+      "big onion (imp)|RT_Narahenpita": 0.0,
+      "big onion (imp)|RT_Dambulla": 0.0,
+      "big onion (local)|RT_Dambulla": 0.0
+    },
+    "strongest": {
+      "kelawalla|RT_Narahenpita": 14.55,
+      "hurulla|WS_Peliyagoda": 14.74,
+      "hurulla|RT_Narahenpita": 15.19,
+      "paraw|RT_Negombo": 17.54,
+      "samba|RT_Narahenpita": NaN
+    }
+  },
+  "efficiency": {
+    "ridge": {
+      "predict_ms_per_1k_rows": 0.222
+    },
+    "HistGradientBoosting (tuned)": {
+      "predict_ms_per_1k_rows": 5.05,
+      "train_seconds": 3.415,
+      "model_file_MB": 0.322,
+      "n_features": 26,
+      "train_rows": 188166
+    }
+  },
+  "meta": {
+    "model": "HistGradientBoosting (tuned)",
+    "trained_until": "2026-11-27",
+    "last_report": "2026-12-04",
+    "lightgbm_used": false,
+    "versions": {
+      "sklearn": "1.9.1",
+      "pandas": "3.0.5",
+      "numpy": "2.5.3"
+    },
+    "horizon_days": 7,
+    "feature_groups": {
+      "own_momentum": [
+        "ret1",
+        "ret2",
+        "ret3",
+        "ret7",
+        "ret14",
+        "ret28",
+        "ret56"
+      ],
+      "own_trend": [
+        "ma28_gap",
+        "ma90_gap",
+        "year_gap"
+      ],
+      "own_volatility": [
+        "vol7",
+        "vol28",
+        "stale_days"
+      ],
+      "cross_market": [
+        "item_ret7_other_mkts",
+        "item_ret28_other_mkts",
+        "margin",
+        "margin_chg7"
+      ],
+      "market_wide": [
+        "section_ret7",
+        "section_ret28",
+        "all_ret7",
+        "all_ret28"
+      ],
+      "weather": [
+        "rain_7d",
+        "rain_30d",
+        "rain_90d_anom",
+        "temp_30d_anom"
+      ],
+      "fuel": [
+        "diesel_ret28",
+        "diesel_ret90",
+        "petrol_ret28",
+        "diesel_year_gap",
+        "days_since_fuel_rev"
+      ],
+      "calendar": [
+        "month",
+        "weekofyear",
+        "dow",
+        "doy_sin",
+        "doy_cos"
+      ],
+      "identity": [
+        "item_c",
+        "market_c",
+        "section_c"
+      ]
+    }
+  },
+  "eda": {
+    "items": 42,
+    "series": 186,
+    "rows": 294036,
+    "weekly_change_by_section": {
+      "fish": {
+        "rows": 38830,
+        "unchanged_pct": 17.072,
+        "within_3pct": 23.912,
+        "median_abs_change_pct": 8.333,
+        "p90_abs_change_pct": 28.571,
+        "std_log_change": 0.174
+      },
+      "fruits": {
+        "rows": 22380,
+        "unchanged_pct": 36.028,
+        "within_3pct": 38.172,
+        "median_abs_change_pct": 7.143,
+        "p90_abs_change_pct": 26.933,
+        "std_log_change": 0.164
+      },
+      "other": {
+        "rows": 81575,
+        "unchanged_pct": 38.051,
+        "within_3pct": 51.112,
+        "median_abs_change_pct": 2.778,
+        "p90_abs_change_pct": 17.367,
+        "std_log_change": 0.11
+      },
+      "rice": {
+        "rows": 32572,
+        "unchanged_pct": 57.206,
+        "within_3pct": 82.66,
+        "median_abs_change_pct": 0.0,
+        "p90_abs_change_pct": 4.762,
+        "std_log_change": 0.033
+      },
+      "vegetables": {
+        "rows": 77210,
+        "unchanged_pct": 17.28,
+        "within_3pct": 19.429,
+        "median_abs_change_pct": 14.286,
+        "p90_abs_change_pct": 42.105,
+        "std_log_change": 0.257
+      }
+    }
+  }
+}
