@@ -1,0 +1,11 @@
+pdfs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+myenv/
+parse_run.log
+download_log.csv
+*.log
+.DS_Store

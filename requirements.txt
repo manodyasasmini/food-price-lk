@@ -1,0 +1,8 @@
+# runtime for the Streamlit app and the model (Streamlit Community Cloud installs this file)
+streamlit>=1.32
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.4
+scipy>=1.10
+joblib>=1.3
+altair>=5.0
