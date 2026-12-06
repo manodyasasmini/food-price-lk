@@ -1,0 +1,15 @@
+pdfs/
+nb/
+tests/
+*.ipynb
+*.pdf
+*.docx
+*.html
+*.log
+__pycache__/
+.git/
+.venv/
+myenv/
+data/prices_long.csv
+data/weather/
+data/fuel/
